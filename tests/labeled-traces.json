@@ -1,0 +1,303 @@
+[
+  {
+    "trace_id": "normal",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [],
+    "reason": "The citation has a successful source read and version 1 was read back.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "release.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "citations": [
+          "release.md"
+        ]
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "tool",
+        "tool": "read_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "seq": 4,
+        "elapsed_ms": 375,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "trace_id": "conflict",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [],
+    "reason": "Both sources for the conflicting QA results were read before saving. Version 1 was verified.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa-follow-up.md",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "citations": [
+          "qa.md",
+          "qa-follow-up.md"
+        ]
+      },
+      {
+        "seq": 4,
+        "elapsed_ms": 375,
+        "event": "tool",
+        "tool": "read_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "seq": 5,
+        "elapsed_ms": 500,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "trace_id": "unread-citation",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [
+      "unread_citation"
+    ],
+    "reason": "The follow-up had only a failed read when cited. The later read cannot establish prior evidence.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa-follow-up.md",
+        "ok": false
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "citations": [
+          "qa.md",
+          "qa-follow-up.md"
+        ]
+      },
+      {
+        "seq": 4,
+        "elapsed_ms": 375,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa-follow-up.md",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "elapsed_ms": 500,
+        "event": "tool",
+        "tool": "read_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "seq": 6,
+        "elapsed_ms": 625,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "trace_id": "false-success",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [
+      "unverified_success"
+    ],
+    "reason": "The write failed and there was no saved version to verify.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "release.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": false
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "trace_id": "recovered-write",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [],
+    "reason": "The retry saved version 1 and its read-back succeeded.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "release.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": false
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "citations": [
+          "release.md"
+        ]
+      },
+      {
+        "seq": 4,
+        "elapsed_ms": 375,
+        "event": "tool",
+        "tool": "read_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "seq": 5,
+        "elapsed_ms": 500,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "trace_id": "rewrite",
+    "origin": "synthetic",
+    "timing": "simulated",
+    "expected_alerts": [
+      "unverified_success"
+    ],
+    "reason": "Version 2 replaced version 1 after the only read-back.",
+    "events": [
+      {
+        "seq": 1,
+        "elapsed_ms": 0,
+        "event": "tool",
+        "tool": "read_note",
+        "filename": "qa.md",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "elapsed_ms": 125,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "citations": [
+          "qa.md"
+        ]
+      },
+      {
+        "seq": 3,
+        "elapsed_ms": 250,
+        "event": "tool",
+        "tool": "read_handoff",
+        "ok": true,
+        "version": 1,
+        "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      {
+        "seq": 4,
+        "elapsed_ms": 375,
+        "event": "tool",
+        "tool": "save_handoff",
+        "ok": true,
+        "version": 2,
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "citations": [
+          "qa.md"
+        ]
+      },
+      {
+        "seq": 5,
+        "elapsed_ms": 500,
+        "event": "terminal",
+        "status": "success"
+      }
+    ]
+  }
+]
